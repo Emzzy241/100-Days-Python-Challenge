@@ -1,7 +1,7 @@
 # # import smtplib
 
-# # my_email = "dynasty.dev241@gmail.com"
-# # password = "dsuydehdiyfyjjhy"  # Gmail App Password (no spaces)
+# my_email = os.getenv("MY_APP_EMAIL")
+# password = os.getenv("MY_APP_PASSWORD")
 
 # # # Option A: Explicit TLS on port 587
 # # with smtplib.SMTP("smtp.gmail.com", port=587, timeout=15) as connection:
@@ -15,8 +15,8 @@
 
 # import smtplib 
 
-# my_email = "dynasty.dev241@gmail.com"
-# password = "dsuydehdiyfyjjhy"
+# my_email = os.getenv("MY_APP_EMAIL")
+# password = os.getenv("MY_APP_PASSWORD")
 
 # with smtplib.SMTP("smtp.gmail.com", port=587) as connection:    
 #     connection.starttls()
@@ -29,8 +29,8 @@
 # # Run the 2FA Parole and do vice versa, swapping out sender and recipient
 # # import smtplib 
 
-# # my_email = "mjemmanuel241@gmail.com"
-# # password = "dsuydehdiyfyjjhy"
+# my_email = os.getenv("MY_APP_EMAIL")
+# password = os.getenv("MY_APP_PASSWORD")
 
 # # with smtplib.SMTP("smtp.gmail.com", port=587) as connection:    
 # #     connection.starttls()
