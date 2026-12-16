@@ -30,6 +30,9 @@ MY_USERNAME = os.getenv("PIXELA_USERNAME")
 MY_GRAPH_ID = os.getenv("GRAPH_ID")
 pixela_endpoint = os.getenv("PIXELA_ENDPOINT")
 
+# Kindly visit: https://pixe.la/ on steps for creating your own username, token, graph id
+# and visit https://docs.pixe.la/ on how to carry out http requests (get, post, put, delete) on pixela
+
 user_params = {
     "token": MY_TOKEN,
     "MY_username": MY_USERNAME,
