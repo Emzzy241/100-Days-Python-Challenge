@@ -92,10 +92,12 @@ headers = {
 # print(response)
 
 
+dynasty_input = input("How many minutes did you code today? (Answer in float please, e.g; 125.00): ")
+
 pixel_update_endpoint = f"{pixela_endpoint}/{MY_USERNAME}/graphs/{MY_GRAPH_ID}/{today.strftime('%Y%m%d')}"
 pixel_update_data = {
     "date": today.strftime("%Y%m%d"),
-    "quantity": "121.00"
+    "quantity": dynasty_input
 }
 
 response = requests.put(url=pixel_update_endpoint, json=pixel_update_data, headers=headers)
