@@ -101,7 +101,7 @@ pixel_update_data = {
 response = requests.put(url=pixel_update_endpoint, json=pixel_update_data, headers=headers)
 print(response.text)
 
-# The delete methof. 
+# The delete method. 
 
 # To Delete one of the pixels in our graph.... I would delete the previous days own, since I most likely did not code yester, 15th december 2026
 # And might even also add Monday's own too
