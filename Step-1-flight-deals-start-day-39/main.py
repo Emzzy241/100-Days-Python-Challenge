@@ -39,7 +39,7 @@ today = date.today()
 requests_cache.install_cache(
     "flight_cache",
     urls_expire_after={
-        ".sheety.co*": requests_cache.DO_NOT_CACHE,
+        "*.sheety.co*": requests_cache.DO_NOT_CACHE,
         "*": 3600,
     }   
 )
@@ -50,6 +50,9 @@ data_manager = DataManager()
 sheet_data = data_manager.get_destination_data()
 # print(sheet_data)
 pprint(sheet_data)
+
+customer_emails = data_manager.get_customer_emails()
+pprint(customer_emails)
 
 # ---------------Set the dates---------
 tomorrow = datetime.now() + timedelta(days=1)
@@ -75,19 +78,41 @@ for destination in sheet_data:
     cheapest_flight = find_cheapest_flight(
         flights, return_date=six_month_from_today.strftime("%Y-%m-%d")
     )
+    if cheapest_flight.price == "N/A":
+        print(f"No direct flight to {destination['city']}. Looking for indirect flights...")
+        flights = flight_search.check_flights(
+            ORIGIN_CITY_IATA, destination["iataCode"],
+            from_time=tomorrow, to_time=six_month_from_today,
+            is_direct=False,  # the only difference from the first search
+        )
+        cheapest_flight = find_cheapest_flight(
+            flights, return_date=six_month_from_today.strftime("%Y-%m-%d")
+        )
+    
     pprint(f"{destination['city']}: GBP {cheapest_flight.price}")   # was sheet_data[0]
 
     if cheapest_flight.price != "N/A" and cheapest_flight.price < destination["lowestPrice"]:   # was sheet_data[0]
         pprint(f"Lower price flight found to {destination['city']}!")
         data_manager.update_lowest_price(destination["id"], cheapest_flight.price)   # was sheet_data[0]
-        notification_manager.send_email_notification(
-            message_body=(
-                f"Low price alert! Only GBP {cheapest_flight.price} to fly "
-                f"from {cheapest_flight.origin_airport} to {cheapest_flight.destination_airport}, "
-                f"on {cheapest_flight.out_date} until {cheapest_flight.return_date}."
-            )
-        )
+        # notification_manager.send_email_notification(
+        #     message_body=(
+        #         f"Low price alert! Only GBP {cheapest_flight.price} to fly "
+        #         f"from {cheapest_flight.origin_airport} to {cheapest_flight.destination_airport}, "
+        #         f"on {cheapest_flight.out_date} until {cheapest_flight.return_date}."
+        #     )
+        # )
+        if cheapest_flight.stops == 0:
+            stop_info = "This is a direct flight."
+        else:
+            stop_info = f"This flight has {cheapest_flight.stops} stop(s)."
 
+        message = (
+            f"Low price alert! Only GBP {cheapest_flight.price} to fly "
+            f"from {cheapest_flight.origin_airport} to {cheapest_flight.destination_airport}, "
+            f"on {cheapest_flight.out_date} until {cheapest_flight.return_date}. "
+            f"{stop_info}"
+        )
+        notification_manager.send_email_notification(customer_emails, message)
 # for destination in sheet_data:
 #     pprint(f"Getting flights for {destination['city']}...")
 #     flights = flight_search.check_flights(ORIGIN_CITY_IATA, destination["iataCode"], from_time=tomorrow, to_time=six_month_from_today)

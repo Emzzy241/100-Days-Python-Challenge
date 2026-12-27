@@ -12,7 +12,7 @@ class FlightSearch:
     def __init__(self):
         self._api_key = os.environ["SERPAPI_API_KEY"] 
     
-    def check_flights(self, origin_city_code, destination_city_code, from_time, to_time):
+    def check_flights(self, origin_city_code, destination_city_code, from_time, to_time, is_direct=True):
         query = {
             "engine": "google_flights",
             "departure_id": origin_city_code,
@@ -22,7 +22,8 @@ class FlightSearch:
             "type": "1",
             "adults": "1",
             "currency": "GBP",
-            "api_key": self._api_key
+            "api_key": self._api_key,
+            "stops": 1 if is_direct else 0
         }
         
         response = requests.get(url=SERPAPI_ENDPOINT, params=query)
