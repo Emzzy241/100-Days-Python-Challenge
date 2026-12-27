@@ -1,0 +1,4 @@
+flight_cache.sqlite
+*.sqlite
+.env
+__pycache__/
