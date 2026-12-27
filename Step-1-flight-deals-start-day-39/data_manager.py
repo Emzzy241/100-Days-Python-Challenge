@@ -48,10 +48,7 @@ class DataManager:
         print(response)
         data = response.json()
         print(data)
-        customer_emails_list = []
-        # for user in data["users"]:
-        #     customer_emails_list.append(user["whatIsYourEmail?"])
-            
+        customer_emails_list = []     
             # or the list comprehension way:
             # [new_item for item in items]
         customer_emails_list = [user["whatIsYourEmail?"] for user in data["users"]]
