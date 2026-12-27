@@ -1,3 +1,4 @@
+from datetime import datetime
 import os
 import requests
 from requests.auth import HTTPBasicAuth
@@ -50,3 +51,19 @@ class DataManager:
             # [cus for user in user["whatIsYourEmail?"]]
         return customer_emails_list
     
+    def add_user(self, first_name, last_name, email):
+        now = datetime.now()
+        timestamp = f"{now.month}/{now.day}/{now.year} {now.hour}:{now:%M:%S}"
+
+        new_user = {
+            "user": {
+                "timestamp": timestamp,
+                "whatIsYourFirstName?": first_name,
+                "whatIsYourLastName?": last_name,
+                "whatIsYourEmail?": email,
+            }
+        }
+        response = requests.post(url=self.users_endpoint, json=new_user, auth=self._authorization)
+        if not response.ok:
+            print(f"Signup failed: {response.status_code} {response.text}")
+        return response.ok
