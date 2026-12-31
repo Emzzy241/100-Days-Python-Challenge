@@ -1,0 +1,27 @@
+ol {
+    margin-left: -40px;
+    margin-top: -20px;
+    list-style-position: inside;
+}
+/* For the 5.3 challenge: */
+
+p {
+    color: red;
+}
+
+.note {
+    font-size: 20px;
+}
+
+#id-selector-demo {
+    color: green;
+}
+/* CSS Specifity, why bullet number 3 remained green despite changing everything to blue. CSS Specificity relates to how specific the rule is... To be covered in lesson-7 for our advanced CSS Module. */
+
+li[value="4"] {
+    color: blue;
+}
+
+* {
+    text-align: center;
+}

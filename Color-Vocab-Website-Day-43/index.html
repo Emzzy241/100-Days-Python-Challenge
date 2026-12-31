@@ -1,0 +1,43 @@
+<!-- css, the name says a lot, cascading style sheets. The way the style is applied cascades like a waterfall... We start from the most general, all the way to the most specific -->
+ <!-- A Style sheet is a type of language, this is a language tha allows us to specify how things should look in our website. and there are many different types of style sheet languages -->
+  <!-- There are others though, like Sass; Syntatically awesome style sheet, Less - Leaner CSS... The most mportant one is CSS -->
+   <!-- A fmaous email sent by Marc Andressen, one of the founders of Mosaic, who late founded; Netscape and now the very famous; Andressen Horotwitz Venture Capitalist firm -->
+    <!-- There was literally no way to do it in that his email.... W3 Consortium responded by releasing a new version of HTML, HTML v3.2, in 1997, early internet days. -->
+     <!-- This HTML version introduced new tags like font tags that allows font color and fontsize. the face, size, color attribute, allowing you to change the way your text looks like. There was also the center element, 
+      All of these, font, center, are deprecated, no loger be using them. Reason: HTMl is for text, adding style tells the website how it looks like. Doing this massively clutters your HTML -->
+      <!-- In 1996, a new recommendation was proposed by w3 consortium, led by Hakon Wium Lie the father of CSS. His recommendation allows us to attach styles to our html document. THis breakthrough allowed us to separate out css from content. -->
+       <!-- https://appbrewery.github.io/just-add-css to see what css can achieve for you -->
+
+       <!-- 3 ways of adding css in an html website; inline, internal, external -->
+        <!-- Inline css: Inline elements are really useful for adding css style to just a single element on your html page, adding these to many elements is tedious. Only recommended for specific elements.-->
+        <!-- <html style="background: blue;"></html> -->
+        <!-- Internal css: Using a special style tag to add css. Down below, we said; for this html element, we want to apply a specific style -->
+        <!-- A selector, before the curly braces... Our internal elements can be applied on various elements. Internal styles are really useful for applying it only to 1 html document. For example, this style that goes into just this html page will be limited to just that html page... Having multiple html pages and using internal css like lead to redundancy -->
+        <!-- <style>
+            html {
+                background: blue;
+            }
+        </style> -->
+
+        <!-- Have multiple html pages to be styled??: External Styling is the way to go: -->
+         <!-- THe biggest difference between external styling and internal or inline styling, this lives in a completely separate file -->
+          <!-- Any file with a .css file extension. Inside our css file is where we write our css rules. To link css, we have link tag -->
+           <!-- <link rel="stylesheet" href="./styles.css"> -->
+           <!-- relationship: What is the role of this thing that we are linking to, 2. href, where is it located? Here we are saying this file is in the same directory and inside a file called: styles.css-->
+            <!-- External tyles is most used... But you wil see it out there, so note them. Rmemeber, inline is only useful for a single element, targeting a single element. And internal is useful for a single html page. For most cases, many pages, external styles with an external file to target an entire website with all its multiple webpages -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adding CSS</title>
+</head>
+<body>
+    <h1>Three Methods of Adding CSS</h1>
+    <!-- Create 3 Links to The 3 Webpages: inline, internal, and external -->
+     <a href="./inline.html">Inline CSS</a>
+     <a href="./internal.html">Internal CSS</a>
+     <a href="./external.html">External CSS</a>
+</body>
+</html>

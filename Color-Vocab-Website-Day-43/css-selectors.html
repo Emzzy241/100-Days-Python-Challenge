@@ -1,0 +1,46 @@
+<!-- In today's lesson we will be learning about CSS  -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Selectors</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- <h2 class="red-text">Red</h2>
+    <h3>Heading 3</h3> -->
+    <h2 id="main">Red</h2>
+    <h2>Green</h2>
+    <h2>Blue</h2>
+    <!-- CSS Selector: ts the part that selects the html in order to apply whichever rules go in-between these curly braces. -->
+    <!-- Types of: Element Selector, selects a particular html tags, tagging all h1's. Apply to all elements -->
+     <!-- Class selector: Requires a dot and the name of the class. A class is something we can add as an attribute to any html element.
+      This class is like saying; let's group these particular elements inside a class, used for grouping elements in your html file to apply the same css to all of its class members 
+      Always watch out for the casing though... class selector is very versatile, it allows you to group different parts of your html file into having the same styling. 
+      Very useful on multi-page websites, where you don't want to select a particular type of html element 
+      -->
+      <!-- Id selector: # (hashtag or pound symbol), it selects all elements with a particular id, it works similarly to class selector -->
+
+      <!-- Difference between class selector and id selector. class selector can be applied to many elements, whereas the id should only be applied to one element in a single html file
+       In a single html file, like css-selectors.html file, there should only be one particular element with that id name. ids are unique -->
+       <!-- Again, ids are unique, only 1 element per file, but classes can have many elements per file. -->
+
+       <!-- Attribute selector -->
+        <!-- p[draggable]{
+            color: red
+        } -->
+        <!-- Select all paragraphs with attribute draggable, and apply this css style -->
+         <!-- A step further with attribute selectors, you can actually select the value of the attribute that you wan't to apply your css to. -->
+    <p draggable="true">Drag me</p>
+    <p draggable="false">Don't drag me</p>
+    <p draggable="false">Don't drag me</p>
+
+    <!-- Final selector: Universal Selector which means: select all elements, it will apply the style to everything where the stylesheet is active -->
+
+</body>
+
+</html>

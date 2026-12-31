@@ -1,0 +1,19 @@
+h1 {
+    color: green;   
+}
+
+.red-text {
+    color: red;
+}
+
+#main {
+    color: red;
+}
+
+p[draggable="false"] {
+    color: red;
+}
+
+* {
+    color: red;
+}
